@@ -25,3 +25,12 @@ No 4b, 5 artigos passam de 512 tokens (limite do `multilingual-e5-small`): 6, 18
 No 4e, o reranker reordena os 20 primeiros da 4c (50/500 pares truncados) e entra pela
 regra de ganho ≥ 0,08 de recall@5 (ganho de 0,26), ao custo de ~2,8 s por pergunta
 (vs ~10 ms da 4c).
+
+## Avaliação final
+
+Conjunto `data/avaliacao_final.jsonl` (15 perguntas: 10 simples, 3 multi, 2 fora; 13 com artigo esperado).
+
+| Etapa      | recall@5 | MRR@5 |
+|------------|----------|-------|
+| 3 BM25     | 0.423    | 0.301 |
+| 4e Reranker| 0.731    | 0.769 |
