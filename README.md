@@ -10,8 +10,9 @@ RAG com avaliação sobre o Código de Defesa do Consumidor (Lei 8.078/1990).
 
 ## Métricas
 
-| Etapa | Configuração        | recall@5 | MRR@5 |
-|-------|---------------------|----------|-------|
-| 3     | BM25 (total, 25)    | 0.420    | 0.343 |
-| 3     | BM25 (simples, 20)  | 0.450    | 0.350 |
-| 3     | BM25 (multi, 5)     | 0.300    | 0.317 |
+| Etapa | Configuração                                        | recall@5 | MRR@5 |
+|-------|-----------------------------------------------------|----------|-------|
+| 3     | BM25 (total, 25)                                    | 0.420    | 0.343 |
+| 3     | BM25 (simples, 20)                                  | 0.450    | 0.350 |
+| 3     | BM25 (multi, 5)                                     | 0.300    | 0.317 |
+| 4a    | BM25 + stemming pt (total, 25)                      | 0.460    | 0.427 |

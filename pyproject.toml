@@ -6,6 +6,8 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "beautifulsoup4>=4.12",
+    "pystemmer>=3.2.1",
+    "sentence-transformers>=6.3.0",
 ]
 
 [dependency-groups]

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import math
 import re
+from typing import Callable
 
 
 def tokenizar(texto: str) -> list[str]:
@@ -15,9 +16,15 @@ def tokenizar(texto: str) -> list[str]:
 
 
 class BM25:
-    def __init__(self, k1: float = 1.5, b: float = 0.75):
+    def __init__(
+        self,
+        k1: float = 1.5,
+        b: float = 0.75,
+        tokenizador: Callable[[str], list[str]] = tokenizar,
+    ):
         self.k1 = k1
         self.b = b
+        self._tokenizador = tokenizador
         self._numeros: list[str] = []
         self._docs: list[list[str]] = []
         self._tf: list[dict[str, int]] = []
@@ -29,7 +36,7 @@ class BM25:
     def fit(self, documentos: list[tuple[str, str]]) -> None:
         """Indexa pares (número do artigo, texto)."""
         self._numeros = [n for n, _ in documentos]
-        self._docs = [tokenizar(t) for _, t in documentos]
+        self._docs = [self._tokenizador(t) for _, t in documentos]
         self._n = len(self._docs)
         self._avgdl = sum(len(d) for d in self._docs) / self._n if self._n else 0.0
 
@@ -49,7 +56,7 @@ class BM25:
 
     def buscar(self, consulta: str, k: int = 5) -> list[str]:
         """Retorna os números dos k artigos mais relevantes, em ordem."""
-        tokens = tokenizar(consulta)
+        tokens = self._tokenizador(consulta)
         scores: list[float] = []
         for i in range(self._n):
             score = 0.0
