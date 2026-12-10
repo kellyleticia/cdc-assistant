@@ -16,3 +16,6 @@ RAG com avaliação sobre o Código de Defesa do Consumidor (Lei 8.078/1990).
 | 3     | BM25 (simples, 20)                                  | 0.450    | 0.350 |
 | 3     | BM25 (multi, 5)                                     | 0.300    | 0.317 |
 | 4a    | BM25 + stemming pt (total, 25)                      | 0.460    | 0.427 |
+| 4b    | Embeddings e5-small (total, 25)                     | 0.600    | 0.530 |
+
+No 4b, nenhum artigo passa de 512 tokens (limite do `multilingual-e5-small`).
