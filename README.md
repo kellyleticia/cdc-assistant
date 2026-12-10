@@ -19,4 +19,4 @@ RAG com avaliação sobre o Código de Defesa do Consumidor (Lei 8.078/1990).
 | 4b    | Embeddings e5-small (total, 25)                     | 0.600    | 0.530 |
 | 4c    | Híbrida BM25-stem + embeddings, RRF k=60 (total, 25) | 0.620    | 0.601 |
 
-No 4b, nenhum artigo passa de 512 tokens (limite do `multilingual-e5-small`).
+No 4b, 5 artigos passam de 512 tokens (limite do `multilingual-e5-small`): 6, 18, 39, 51 e 104-A.

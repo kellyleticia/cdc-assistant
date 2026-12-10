@@ -13,6 +13,21 @@ PREFIXO_PASSAGEM = "passage: "
 PREFIXO_QUERY = "query: "
 
 
+def contar_tokens(tokenizer, texto: str) -> int:
+    """Conta os tokens de `texto` sem truncamento."""
+    enc = tokenizer([texto], add_special_tokens=True, truncation=False)
+    return len(enc["input_ids"][0])
+
+
+def artigos_acima_de_tokens(tokenizer, documentos, limite: int = 512) -> list[str]:
+    """Números dos artigos cujo texto (com prefixo "passage: ") passa do limite."""
+    return [
+        numero
+        for numero, texto in documentos
+        if contar_tokens(tokenizer, PREFIXO_PASSAGEM + texto) > limite
+    ]
+
+
 class BuscadorEmbeddings:
     def __init__(self, modelo: str = "intfloat/multilingual-e5-small"):
         self._modelo = SentenceTransformer(modelo)
@@ -40,8 +55,4 @@ class BuscadorEmbeddings:
     def artigos_acima_de_tokens(
         self, documentos: list[tuple[str, str]], limite: int = 512
     ) -> list[str]:
-        """Números dos artigos cujo texto (com prefixo) passa de `limite` tokens."""
-        textos = [PREFIXO_PASSAGEM + t for _, t in documentos]
-        tokenizado = self._modelo.preprocess(textos)
-        ids = tokenizado["input_ids"]
-        return [n for (n, _), seq in zip(documentos, ids) if len(seq) > limite]
+        return artigos_acima_de_tokens(self._modelo.tokenizer, documentos, limite)
