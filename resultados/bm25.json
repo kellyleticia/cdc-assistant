@@ -1,0 +1,431 @@
+{
+  "resumo": {
+    "config": {
+      "k1": 1.5,
+      "b": 0.75,
+      "k": 5
+    },
+    "total": {
+      "n": 25,
+      "recall_at_5": 0.42,
+      "mrr_at_5": 0.3433333333333334
+    },
+    "simples": {
+      "n": 20,
+      "recall_at_5": 0.45,
+      "mrr_at_5": 0.35
+    },
+    "multi": {
+      "n": 5,
+      "recall_at_5": 0.3,
+      "mrr_at_5": 0.31666666666666665
+    }
+  },
+  "perguntas": [
+    {
+      "pergunta": "Uma empresa que compra algo pra usar ela mesma também é protegida por essa lei?",
+      "tipo": "simples",
+      "esperados": [
+        "2"
+      ],
+      "recuperados": [
+        "28",
+        "80",
+        "65",
+        "50",
+        "81"
+      ],
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0.0
+    },
+    {
+      "pergunta": "Banco e seguradora também têm que seguir essas regras?",
+      "tipo": "simples",
+      "esperados": [
+        "3"
+      ],
+      "recuperados": [
+        "72",
+        "73",
+        "28",
+        "80",
+        "44"
+      ],
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0.0
+    },
+    {
+      "pergunta": "A química do salão queimou meu couro cabeludo. O salão responde mesmo dizendo que não teve culpa?",
+      "tipo": "simples",
+      "esperados": [
+        "14"
+      ],
+      "recuperados": [
+        "14",
+        "12",
+        "20",
+        "54-F",
+        "40"
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0
+    },
+    {
+      "pergunta": "Meu fogão está na assistência há mais de um mês e nada. Posso pedir o dinheiro de volta?",
+      "tipo": "simples",
+      "esperados": [
+        "18"
+      ],
+      "recuperados": [
+        "25",
+        "7",
+        "82",
+        "47",
+        "70"
+      ],
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0.0
+    },
+    {
+      "pergunta": "O pacote dizia 1 kg, mas só tinha 800 g. O que posso exigir?",
+      "tipo": "simples",
+      "esperados": [
+        "19"
+      ],
+      "recuperados": [
+        "14",
+        "103",
+        "12",
+        "20",
+        "18"
+      ],
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0.0
+    },
+    {
+      "pergunta": "Paguei uma pintura que ficou toda manchada. Dá pra exigir que refaçam sem cobrar de novo?",
+      "tipo": "simples",
+      "esperados": [
+        "20"
+      ],
+      "recuperados": [
+        "43",
+        "2",
+        "30",
+        "20",
+        "19"
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.25
+    },
+    {
+      "pergunta": "Meu celular novo parou de carregar. Até quando posso reclamar?",
+      "tipo": "simples",
+      "esperados": [
+        "26"
+      ],
+      "recuperados": [
+        "26",
+        "79",
+        "59",
+        "43",
+        "104-B"
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0
+    },
+    {
+      "pergunta": "Me machuquei com um liquidificador com defeito faz três anos. Ainda dá pra pedir indenização?",
+      "tipo": "simples",
+      "esperados": [
+        "27"
+      ],
+      "recuperados": [
+        "100",
+        "71",
+        "70",
+        "67",
+        "66"
+      ],
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0.0
+    },
+    {
+      "pergunta": "Minha geladeira ainda é fabricada, mas a marca diz que não tem peça. Pode isso?",
+      "tipo": "simples",
+      "esperados": [
+        "32"
+      ],
+      "recuperados": [
+        "2",
+        "104",
+        "14",
+        "25",
+        "42"
+      ],
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0.0
+    },
+    {
+      "pergunta": "O influenciador fez propaganda como se fosse opinião dele e não avisou. Isso pode?",
+      "tipo": "simples",
+      "esperados": [
+        "36"
+      ],
+      "recuperados": [
+        "14",
+        "12",
+        "40",
+        "104-B",
+        "92"
+      ],
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0.0
+    },
+    {
+      "pergunta": "A loja só me vende o celular se eu levar o seguro junto. Ela pode fazer isso?",
+      "tipo": "simples",
+      "esperados": [
+        "39"
+      ],
+      "recuperados": [
+        "101",
+        "14",
+        "68",
+        "84",
+        "66"
+      ],
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0.0
+    },
+    {
+      "pergunta": "Paguei uma cobrança que eu não devia. Recebo de volta em dobro?",
+      "tipo": "simples",
+      "esperados": [
+        "42"
+      ],
+      "recuperados": [
+        "42",
+        "40",
+        "51",
+        "42-A",
+        "43"
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0
+    },
+    {
+      "pergunta": "Uma dívida de sete anos atrás ainda pode sujar meu nome?",
+      "tipo": "simples",
+      "esperados": [
+        "43"
+      ],
+      "recuperados": [
+        "104-A",
+        "40",
+        "82",
+        "18",
+        "91"
+      ],
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0.0
+    },
+    {
+      "pergunta": "Comprei pela internet e me arrependi. Quanto tempo tenho pra desistir?",
+      "tipo": "simples",
+      "esperados": [
+        "49"
+      ],
+      "recuperados": [
+        "32",
+        "49",
+        "21",
+        "22",
+        "4"
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.5
+    },
+    {
+      "pergunta": "Atrasei a parcela do financiamento e cobraram 10% de multa. Tá certo?",
+      "tipo": "simples",
+      "esperados": [
+        "52"
+      ],
+      "recuperados": [
+        "52",
+        "77",
+        "63",
+        "70",
+        "104-B"
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0
+    },
+    {
+      "pergunta": "Não consigo mais pagar o carro e dizem que vou perder tudo que já paguei. É assim mesmo?",
+      "tipo": "simples",
+      "esperados": [
+        "53"
+      ],
+      "recuperados": [
+        "25",
+        "98",
+        "7",
+        "37",
+        "52"
+      ],
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0.0
+    },
+    {
+      "pergunta": "As letras do contrato são minúsculas. Existe um tamanho mínimo?",
+      "tipo": "simples",
+      "esperados": [
+        "54"
+      ],
+      "recuperados": [
+        "54",
+        "54-F",
+        "28",
+        "25",
+        "82"
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0
+    },
+    {
+      "pergunta": "Se eu pagar todas as dívidas não sobra pra comer. A lei dá um nome pra essa situação?",
+      "tipo": "simples",
+      "esperados": [
+        "54-A"
+      ],
+      "recuperados": [
+        "54-A",
+        "29",
+        "17",
+        "104-A",
+        "71"
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0
+    },
+    {
+      "pergunta": "A empresa é de outro estado. Posso entrar com a ação na cidade onde moro?",
+      "tipo": "simples",
+      "esperados": [
+        "101"
+      ],
+      "recuperados": [
+        "93",
+        "71",
+        "98",
+        "112",
+        "54-C"
+      ],
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0.0
+    },
+    {
+      "pergunta": "Estou atolado em dívidas. Dá pra juntar todos os credores e negociar de uma vez na justiça?",
+      "tipo": "simples",
+      "esperados": [
+        "104-A"
+      ],
+      "recuperados": [
+        "104-B",
+        "104-C",
+        "40",
+        "104-A",
+        "33"
+      ],
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.25
+    },
+    {
+      "pergunta": "A oficina colocou peça usada no meu carro sem me avisar. Ela podia? Dá cadeia?",
+      "tipo": "multi",
+      "esperados": [
+        "21",
+        "70"
+      ],
+      "recuperados": [
+        "70",
+        "12",
+        "57",
+        "25",
+        "54-G"
+      ],
+      "recall_at_5": 0.5,
+      "mrr_at_5": 1.0
+    },
+    {
+      "pergunta": "O anúncio prometia um brinde e agora a loja não quer dar. Ela é obrigada? Quais são minhas opções?",
+      "tipo": "multi",
+      "esperados": [
+        "30",
+        "35"
+      ],
+      "recuperados": [
+        "80",
+        "25",
+        "14",
+        "12",
+        "66"
+      ],
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0.0
+    },
+    {
+      "pergunta": "O mecânico fez o serviço sem eu autorizar. Podia? O que ele deveria ter me entregado antes?",
+      "tipo": "multi",
+      "esperados": [
+        "39",
+        "40"
+      ],
+      "recuperados": [
+        "114",
+        "10",
+        "72",
+        "68",
+        "43"
+      ],
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0.0
+    },
+    {
+      "pergunta": "O contrato diz que a empresa não se responsabiliza por problema nenhum. Isso vale?",
+      "tipo": "multi",
+      "esperados": [
+        "25",
+        "51"
+      ],
+      "recuperados": [
+        "104-B",
+        "54-F",
+        "30",
+        "51",
+        "54"
+      ],
+      "recall_at_5": 0.5,
+      "mrr_at_5": 0.25
+    },
+    {
+      "pergunta": "Um cobrador ligou pro meu trabalho me ameaçando. Isso é permitido? É crime?",
+      "tipo": "multi",
+      "esperados": [
+        "42",
+        "71"
+      ],
+      "recuperados": [
+        "66",
+        "63",
+        "71",
+        "25",
+        "3"
+      ],
+      "recall_at_5": 0.5,
+      "mrr_at_5": 0.3333333333333333
+    }
+  ]
+}

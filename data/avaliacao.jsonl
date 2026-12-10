@@ -1,0 +1,30 @@
+{"pergunta": "Uma empresa que compra algo pra usar ela mesma também é protegida por essa lei?", "artigos": ["2"], "tipo": "simples"}
+{"pergunta": "Banco e seguradora também têm que seguir essas regras?", "artigos": ["3"], "tipo": "simples"}
+{"pergunta": "A química do salão queimou meu couro cabeludo. O salão responde mesmo dizendo que não teve culpa?", "artigos": ["14"], "tipo": "simples"}
+{"pergunta": "Meu fogão está na assistência há mais de um mês e nada. Posso pedir o dinheiro de volta?", "artigos": ["18"], "tipo": "simples"}
+{"pergunta": "O pacote dizia 1 kg, mas só tinha 800 g. O que posso exigir?", "artigos": ["19"], "tipo": "simples"}
+{"pergunta": "Paguei uma pintura que ficou toda manchada. Dá pra exigir que refaçam sem cobrar de novo?", "artigos": ["20"], "tipo": "simples"}
+{"pergunta": "Meu celular novo parou de carregar. Até quando posso reclamar?", "artigos": ["26"], "tipo": "simples"}
+{"pergunta": "Me machuquei com um liquidificador com defeito faz três anos. Ainda dá pra pedir indenização?", "artigos": ["27"], "tipo": "simples"}
+{"pergunta": "Minha geladeira ainda é fabricada, mas a marca diz que não tem peça. Pode isso?", "artigos": ["32"], "tipo": "simples"}
+{"pergunta": "O influenciador fez propaganda como se fosse opinião dele e não avisou. Isso pode?", "artigos": ["36"], "tipo": "simples"}
+{"pergunta": "A loja só me vende o celular se eu levar o seguro junto. Ela pode fazer isso?", "artigos": ["39"], "tipo": "simples"}
+{"pergunta": "Paguei uma cobrança que eu não devia. Recebo de volta em dobro?", "artigos": ["42"], "tipo": "simples"}
+{"pergunta": "Uma dívida de sete anos atrás ainda pode sujar meu nome?", "artigos": ["43"], "tipo": "simples"}
+{"pergunta": "Comprei pela internet e me arrependi. Quanto tempo tenho pra desistir?", "artigos": ["49"], "tipo": "simples"}
+{"pergunta": "Atrasei a parcela do financiamento e cobraram 10% de multa. Tá certo?", "artigos": ["52"], "tipo": "simples"}
+{"pergunta": "Não consigo mais pagar o carro e dizem que vou perder tudo que já paguei. É assim mesmo?", "artigos": ["53"], "tipo": "simples"}
+{"pergunta": "As letras do contrato são minúsculas. Existe um tamanho mínimo?", "artigos": ["54"], "tipo": "simples"}
+{"pergunta": "Se eu pagar todas as dívidas não sobra pra comer. A lei dá um nome pra essa situação?", "artigos": ["54-A"], "tipo": "simples"}
+{"pergunta": "A empresa é de outro estado. Posso entrar com a ação na cidade onde moro?", "artigos": ["101"], "tipo": "simples"}
+{"pergunta": "Estou atolado em dívidas. Dá pra juntar todos os credores e negociar de uma vez na justiça?", "artigos": ["104-A"], "tipo": "simples"}
+{"pergunta": "A oficina colocou peça usada no meu carro sem me avisar. Ela podia? Dá cadeia?", "artigos": ["21", "70"], "tipo": "multi"}
+{"pergunta": "O anúncio prometia um brinde e agora a loja não quer dar. Ela é obrigada? Quais são minhas opções?", "artigos": ["30", "35"], "tipo": "multi"}
+{"pergunta": "O mecânico fez o serviço sem eu autorizar. Podia? O que ele deveria ter me entregado antes?", "artigos": ["39", "40"], "tipo": "multi"}
+{"pergunta": "O contrato diz que a empresa não se responsabiliza por problema nenhum. Isso vale?", "artigos": ["25", "51"], "tipo": "multi"}
+{"pergunta": "Um cobrador ligou pro meu trabalho me ameaçando. Isso é permitido? É crime?", "artigos": ["42", "71"], "tipo": "multi"}
+{"pergunta": "Qual é o valor do salário mínimo?", "artigos": [], "tipo": "fora"}
+{"pergunta": "Quantos dias de férias tenho por ano no trabalho?", "artigos": [], "tipo": "fora"}
+{"pergunta": "Qual o prazo pra transferir pro meu nome o carro que comprei?", "artigos": [], "tipo": "fora"}
+{"pergunta": "Com quantas horas de atraso a companhia aérea tem que me dar alimentação?", "artigos": [], "tipo": "fora"}
+{"pergunta": "Quanto tempo o banco pode me deixar esperando na fila?", "artigos": [], "tipo": "fora"}

@@ -5,9 +5,13 @@ RAG com avaliação sobre o Código de Defesa do Consumidor (Lei 8.078/1990).
 ## Etapas
 
 1. Ingestão: ler `data/cdc.html`, limpar e dividir por artigo, com testes.
+2. Conjunto de avaliação: 30 perguntas (`data/avaliacao.jsonl`).
+3. Baseline BM25 (`k1=1.5`, `b=0.75`, tokenização `\w+` minúsculo sem stemming).
 
 ## Métricas
 
-| Etapa | Configuração | recall@5 | MRR |
-|-------|--------------|----------|-----|
-| 3     | BM25         |          |     |
+| Etapa | Configuração        | recall@5 | MRR@5 |
+|-------|---------------------|----------|-------|
+| 3     | BM25 (total, 25)    | 0.420    | 0.343 |
+| 3     | BM25 (simples, 20)  | 0.450    | 0.350 |
+| 3     | BM25 (multi, 5)     | 0.300    | 0.317 |
