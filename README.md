@@ -19,5 +19,9 @@ RAG com avaliação sobre o Código de Defesa do Consumidor (Lei 8.078/1990).
 | 4b    | Embeddings e5-small (total, 25)                     | 0.600    | 0.530 |
 | 4c    | Híbrida BM25-stem + embeddings, RRF k=60 (total, 25) | 0.620    | 0.601 |
 | 4d    | Híbrida com longos em pedaços, RRF k=60 (total, 25)   | 0.600    | 0.578 |
+| 4e    | Reranker bge-reranker-v2-m3 sobre a 4c (total, 25)    | 0.880    | 0.723 |
 
 No 4b, 5 artigos passam de 512 tokens (limite do `multilingual-e5-small`): 6, 18, 39, 51 e 104-A.
+No 4e, o reranker reordena os 20 primeiros da 4c (50/500 pares truncados) e entra pela
+regra de ganho ≥ 0,08 de recall@5 (ganho de 0,26), ao custo de ~2,8 s por pergunta
+(vs ~10 ms da 4c).
