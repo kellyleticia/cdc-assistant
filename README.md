@@ -78,6 +78,28 @@ uv run python scripts/recall_table.py
 The evaluation scripts are in `scripts/` (`evaluate_*.py`, one per step).
 The first embedding run downloads the models (the reranker is about 2 GB).
 
+## Continuous evaluation
+
+[![CI](https://github.com/kellyleticia/cdc-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/kellyleticia/cdc-assistant/actions/workflows/ci.yml)
+
+Every push and pull request runs two jobs on GitHub Actions:
+
+- `tests`: `uv sync` then `pytest` (no model downloads, so it stays fast).
+- `retrieval-eval`: recomputes the BM25 baseline, 4a (stemming), 4b
+  (embeddings) and 4c (hybrid) on `data/evaluation.jsonl` into a temporary
+  directory, then compares recall@5 and MRR@5 against the committed numbers in
+  `results/`. The per-configuration table is written to the run summary.
+
+The build fails when recall@5 or MRR@5 drops for the deterministic
+configurations (BM25 and stemming, tolerance 0), or by more than 0.04 — one
+answerable question — for embeddings and hybrid, which can float slightly across
+machines. The committed `results/` files are never overwritten and
+`data/final_evaluation.jsonl` is never used in CI.
+
+The reranker (4e) downloads a ~2 GB model and takes minutes, so it does not run
+on push or pull requests. It is available as a manual workflow ("Reranker
+evaluation" under Actions) that runs only when triggered by hand.
+
 ## Roadmap
 
 Answer generation grounded in the retrieved articles, with citations, and a refusal
