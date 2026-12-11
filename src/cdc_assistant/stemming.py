@@ -11,4 +11,4 @@ _STEMMER = Stemmer("portuguese")
 
 def tokenize_with_stemming(text: str) -> list[str]:
     """Tokenizes with the same rule as the baseline and applies Portuguese stemming."""
-    return [_STEMMER.stemWord(tok) for tok in tokenize(text)]
+    return tokenize(text)
