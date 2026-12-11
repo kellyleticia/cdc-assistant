@@ -1,0 +1,15 @@
+{"question": "Um produto sem marca nem fabricante identificado explodiu e me feriu. Posso cobrar da loja que vendeu?", "articles": ["13"], "type": "simple"}
+{"question": "A concessionária vive cortando a água do meu bairro sem motivo. Ela não tem que manter o serviço funcionando?", "articles": ["22"], "type": "simple"}
+{"question": "A loja diz que não sabia do problema quando me vendeu. Isso livra ela?", "articles": ["23"], "type": "simple"}
+{"question": "A empresa que me deve fechou as portas e está sem dinheiro. Dá pra cobrar direto dos donos?", "articles": ["28"], "type": "simple"}
+{"question": "Tem produto na prateleira sem preço e sem data de validade. A loja é obrigada a informar isso?", "articles": ["31"], "type": "simple"}
+{"question": "A propaganda diz que o creme acaba com as rugas. Quem tem que provar que é verdade?", "articles": ["38"], "type": "simple"}
+{"question": "A carta de cobrança que recebi não tem o CNPJ nem o endereço da empresa. Tá certo?", "articles": ["42-A"], "type": "simple"}
+{"question": "Dá pra saber se uma empresa já tem muita reclamação antes de comprar dela?", "articles": ["44"], "type": "simple"}
+{"question": "Desisti da compra no prazo, mas o empréstimo que fiz na própria loja continua sendo cobrado. Pode?", "articles": ["54-F"], "type": "simple"}
+{"question": "Os credores não aceitaram acordo na audiência sobre minhas dívidas. E agora?", "articles": ["104-B"], "type": "simple"}
+{"question": "Uma fábrica descobriu que o brinquedo que vendeu é perigoso e ficou calada. O que ela devia ter feito e qual é a pena?", "articles": ["10", "64"], "type": "multi"}
+{"question": "Comprei uma TV e não me entregaram o certificado de garantia preenchido. Eles eram obrigados? É crime?", "articles": ["50", "74"], "type": "multi"}
+{"question": "Pedi pra ver o que tem sobre mim num cadastro de crédito e se recusaram. Tenho esse direito? Cometeram crime?", "articles": ["43", "72"], "type": "multi"}
+{"question": "Quantos dias de carência o plano de saúde pode exigir para um parto?", "articles": [], "type": "out_of_scope"}
+{"question": "Em quanto tempo o dono do imóvel tem que devolver o caução do aluguel?", "articles": [], "type": "out_of_scope"}

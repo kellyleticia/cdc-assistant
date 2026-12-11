@@ -1,0 +1,30 @@
+{"question": "Uma empresa que compra algo pra usar ela mesma também é protegida por essa lei?", "articles": ["2"], "type": "simple"}
+{"question": "Banco e seguradora também têm que seguir essas regras?", "articles": ["3"], "type": "simple"}
+{"question": "A química do salão queimou meu couro cabeludo. O salão responde mesmo dizendo que não teve culpa?", "articles": ["14"], "type": "simple"}
+{"question": "Meu fogão está na assistência há mais de um mês e nada. Posso pedir o dinheiro de volta?", "articles": ["18"], "type": "simple"}
+{"question": "O pacote dizia 1 kg, mas só tinha 800 g. O que posso exigir?", "articles": ["19"], "type": "simple"}
+{"question": "Paguei uma pintura que ficou toda manchada. Dá pra exigir que refaçam sem cobrar de novo?", "articles": ["20"], "type": "simple"}
+{"question": "Meu celular novo parou de carregar. Até quando posso reclamar?", "articles": ["26"], "type": "simple"}
+{"question": "Me machuquei com um liquidificador com defeito faz três anos. Ainda dá pra pedir indenização?", "articles": ["27"], "type": "simple"}
+{"question": "Minha geladeira ainda é fabricada, mas a marca diz que não tem peça. Pode isso?", "articles": ["32"], "type": "simple"}
+{"question": "O influenciador fez propaganda como se fosse opinião dele e não avisou. Isso pode?", "articles": ["36"], "type": "simple"}
+{"question": "A loja só me vende o celular se eu levar o seguro junto. Ela pode fazer isso?", "articles": ["39"], "type": "simple"}
+{"question": "Paguei uma cobrança que eu não devia. Recebo de volta em dobro?", "articles": ["42"], "type": "simple"}
+{"question": "Uma dívida de sete anos atrás ainda pode sujar meu nome?", "articles": ["43"], "type": "simple"}
+{"question": "Comprei pela internet e me arrependi. Quanto tempo tenho pra desistir?", "articles": ["49"], "type": "simple"}
+{"question": "Atrasei a parcela do financiamento e cobraram 10% de multa. Tá certo?", "articles": ["52"], "type": "simple"}
+{"question": "Não consigo mais pagar o carro e dizem que vou perder tudo que já paguei. É assim mesmo?", "articles": ["53"], "type": "simple"}
+{"question": "As letras do contrato são minúsculas. Existe um tamanho mínimo?", "articles": ["54"], "type": "simple"}
+{"question": "Se eu pagar todas as dívidas não sobra pra comer. A lei dá um nome pra essa situação?", "articles": ["54-A"], "type": "simple"}
+{"question": "A empresa é de outro estado. Posso entrar com a ação na cidade onde moro?", "articles": ["101"], "type": "simple"}
+{"question": "Estou atolado em dívidas. Dá pra juntar todos os credores e negociar de uma vez na justiça?", "articles": ["104-A"], "type": "simple"}
+{"question": "A oficina colocou peça usada no meu carro sem me avisar. Ela podia? Dá cadeia?", "articles": ["21", "70"], "type": "multi"}
+{"question": "O anúncio prometia um brinde e agora a loja não quer dar. Ela é obrigada? Quais são minhas opções?", "articles": ["30", "35"], "type": "multi"}
+{"question": "O mecânico fez o serviço sem eu autorizar. Podia? O que ele deveria ter me entregado antes?", "articles": ["39", "40"], "type": "multi"}
+{"question": "O contrato diz que a empresa não se responsabiliza por problema nenhum. Isso vale?", "articles": ["25", "51"], "type": "multi"}
+{"question": "Um cobrador ligou pro meu trabalho me ameaçando. Isso é permitido? É crime?", "articles": ["42", "71"], "type": "multi"}
+{"question": "Qual é o valor do salário mínimo?", "articles": [], "type": "out_of_scope"}
+{"question": "Quantos dias de férias tenho por ano no trabalho?", "articles": [], "type": "out_of_scope"}
+{"question": "Qual o prazo pra transferir pro meu nome o carro que comprei?", "articles": [], "type": "out_of_scope"}
+{"question": "Com quantas horas de atraso a companhia aérea tem que me dar alimentação?", "articles": [], "type": "out_of_scope"}
+{"question": "Quanto tempo o banco pode me deixar esperando na fila?", "articles": [], "type": "out_of_scope"}

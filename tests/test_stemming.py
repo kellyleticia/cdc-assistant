@@ -1,15 +1,15 @@
-"""Testes do stemming em português (PyStemmer)."""
+"""Tests for Portuguese stemming (PyStemmer)."""
 
-from assistente_cdc.stemming import tokenizar_com_stem
+from cdc_assistant.stemming import tokenize_with_stemming
 
 
-def test_stem_reduz_plural():
-    assert tokenizar_com_stem("Consumidores adquirem produtos") == [
+def test_stem_reduces_plural():
+    assert tokenize_with_stemming("Consumidores adquirem produtos") == [
         "consumidor",
         "adqu",
         "produt",
     ]
 
 
-def test_stem_minusculo_como_baseline():
-    assert tokenizar_com_stem("FÍSICA Pessoa") == ["físic", "pesso"]
+def test_stem_lowercase_like_baseline():
+    assert tokenize_with_stemming("FÍSICA Pessoa") == ["físic", "pesso"]

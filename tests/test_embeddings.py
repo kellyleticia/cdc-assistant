@@ -1,30 +1,30 @@
-"""Testes da contagem de tokens sem truncamento (não baixam o modelo)."""
+"""Tests for token counting without truncation (does not download the model)."""
 
-from assistente_cdc.embeddings import artigos_acima_de_tokens, contar_tokens
+from cdc_assistant.embeddings import articles_over_token_limit, count_tokens
 
 
-class _TokenizerFake:
-    """Um caractere vira um token, mais um token especial."""
+class _FakeTokenizer:
+    """One character becomes one token, plus one special token."""
 
     def __init__(self):
-        self.chamadas: list[tuple[bool, ...]] = []
+        self.calls: list[tuple[bool, ...]] = []
 
-    def __call__(self, textos, add_special_tokens=True, truncation=False):
-        self.chamadas.append((truncation,))
-        return {"input_ids": [[0] * (len(t) + 1) for t in textos]}
-
-
-def test_contar_tokens_sem_truncamento():
-    tokenizer = _TokenizerFake()
-    assert contar_tokens(tokenizer, "abc") == 4
-    assert tokenizer.chamadas == [(False,)]
+    def __call__(self, texts, add_special_tokens=True, truncation=False):
+        self.calls.append((truncation,))
+        return {"input_ids": [[0] * (len(t) + 1) for t in texts]}
 
 
-def test_artigos_acima_do_limite_conta_prefixo():
-    tokenizer = _TokenizerFake()
-    # prefixo "passage: " = 9 chars. "1" tem 10 chars => 20 tokens.
-    # "2" tem 2 chars => 12 tokens.
-    acima = artigos_acima_de_tokens(
-        tokenizer, [("1", "x" * 10), ("2", "x" * 2)], limite=15
+def test_count_tokens_without_truncation():
+    tokenizer = _FakeTokenizer()
+    assert count_tokens(tokenizer, "abc") == 4
+    assert tokenizer.calls == [(False,)]
+
+
+def test_articles_over_limit_counts_prefix():
+    tokenizer = _FakeTokenizer()
+    # "passage: " prefix = 9 chars. "1" has 10 chars => 20 tokens.
+    # "2" has 2 chars => 12 tokens.
+    over = articles_over_token_limit(
+        tokenizer, [("1", "x" * 10), ("2", "x" * 2)], limit=15
     )
-    assert acima == ["1"]
+    assert over == ["1"]
