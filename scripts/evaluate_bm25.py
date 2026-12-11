@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
@@ -15,6 +16,15 @@ ROOT = Path(__file__).parent.parent
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=ROOT / "results",
+        help="Directory to write the JSON result (default: results/).",
+    )
+    args = parser.parse_args()
+
     articles = load_articles(ROOT / "data" / "cdc.html")
     evaluation = load_evaluation(ROOT / "data" / "evaluation.jsonl")
 
@@ -51,7 +61,7 @@ def main() -> None:
     }
     result = {"summary": summary, "questions": questions}
 
-    output = ROOT / "results" / "bm25.json"
+    output = args.output_dir / "bm25.json"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
