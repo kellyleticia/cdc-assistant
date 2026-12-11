@@ -100,6 +100,21 @@ The reranker (4e) downloads a ~2 GB model and takes minutes, so it does not run
 on push or pull requests. It is available as a manual workflow ("Reranker
 evaluation" under Actions) that runs only when triggered by hand.
 
+### Example of a failing build
+
+To check that the CI catches regressions, I opened a deliberately worse change as a
+pull request: removing stemming from the tokenization. It was **intentionally not
+merged**, and its branch is kept so the links keep working.
+
+The CI caught it twice:
+
+- `retrieval-eval`: recall@5 for 4a (stemming) dropped from 0.460 to 0.420, and the
+  hybrid (4c), which uses stemming internally, dropped from 0.620 to 0.520.
+- `tests`: the unit test for stemming failed.
+
+Pull request: https://github.com/kellyleticia/cdc-assistant/pull/1
+Failed run: https://github.com/kellyleticia/cdc-assistant/actions/runs/48689622983
+
 ## Roadmap
 
 Answer generation grounded in the retrieved articles, with citations, and a refusal
