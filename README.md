@@ -1,35 +1,84 @@
-# CDC Assistant
+# cdc-assistant: retrieval over the Brazilian Consumer Defense Code
 
-RAG with evaluation over the Consumer Defense Code (Law 8.078/1990).
+A retrieval pipeline over the Brazilian Consumer Defense Code (Lei 8.078/1990),
+built and measured step by step. Every change is evaluated, and the ones that did
+not help stay in the table.
 
-## Stages
+The corpus and the questions are in **Portuguese on purpose**. The questions are
+written the way people actually ask ("a store only sells me the phone if I buy the
+insurance too"), while the law uses formal vocabulary ("venda casada"). Closing that
+gap is the whole problem.
 
-1. Ingestion: read `data/cdc.html`, clean it, and split by article, with tests.
-2. Evaluation set: 30 questions (`data/evaluation.jsonl`).
-3. BM25 baseline (`k1=1.5`, `b=0.75`, `\w+` lowercase tokenization without stemming).
+## Results
 
-## Metrics
+Development set: 25 answerable questions (`data/evaluation.jsonl`).
+Metrics are recall@5 and MRR@5.
 
-| Stage | Configuration                                       | recall@5 | MRR@5 |
-|-------|-----------------------------------------------------|----------|-------|
-| 3     | BM25 (total, 25)                                    | 0.420    | 0.343 |
-| 3     | BM25 (simple, 20)                                   | 0.450    | 0.350 |
-| 3     | BM25 (multi, 5)                                     | 0.300    | 0.317 |
-| 4a    | BM25 + pt stemming (total, 25)                      | 0.460    | 0.427 |
-| 4b    | Embeddings e5-small (total, 25)                     | 0.600    | 0.530 |
-| 4c    | Hybrid BM25-stem + embeddings, RRF k=60 (total, 25) | 0.620    | 0.601 |
-| 4d    | Hybrid with long articles in chunks, RRF k=60 (total, 25) | 0.600    | 0.578 |
-| 4e    | Reranker bge-reranker-v2-m3 over the 4c (total, 25) | 0.880    | 0.723 |
+| Step | Configuration | recall@5 | MRR@5 |
+|------|---------------|---------:|------:|
+| 3  | BM25 baseline (k1=1.5, b=0.75, no stemming) | 0.420 | 0.343 |
+| 4a | BM25 + Portuguese stemming | 0.460 | 0.427 |
+| 4b | Embeddings (multilingual-e5-small) | 0.600 | 0.530 |
+| 4c | Hybrid 4a + 4b, RRF (k=60, top 20 each) | 0.620 | 0.601 |
+| 4d | 4c with long articles split into chunks | 0.600 | 0.578 |
+| 4e | 4c + bge-reranker-v2-m3 on the top 20 | **0.880** | **0.723** |
 
-In 4b, 5 articles exceed 512 tokens (the `multilingual-e5-small` limit): 6, 18, 39, 51, and 104-A.
-In 4e, the reranker reorders the top 20 of the 4c (50/500 truncated pairs) and enters via the
-recall@5 gain ≥ 0.08 rule (gain of 0.26), at a cost of ~2.8 s per question (vs ~10 ms for the 4c).
+### Held-out evaluation
 
-## Final evaluation
+`data/final_evaluation.jsonl` has 15 questions, 13 of them answerable. It was run
+once on the baseline and on 4e, with no changes to code or parameters in between.
 
-Set `data/final_evaluation.jsonl` (15 questions: 10 simple, 3 multi, 2 out of scope; 13 with an expected article).
+| Configuration | recall@5 | MRR@5 |
+|---------------|---------:|------:|
+| BM25 baseline | 0.423 | 0.301 |
+| 4e reranker   | **0.731** | **0.769** |
 
-| Stage       | recall@5 | MRR@5 |
-|-------------|----------|-------|
-| 3 BM25      | 0.423    | 0.301 |
-| 4e Reranker | 0.731    | 0.769 |
+The 0.88 above was measured on the same questions used to pick the configuration, so
+it is optimistic. **0.73 is the number to trust.** With 13 questions, one question is
+worth about 7.7 points, so small differences are noise.
+
+## What I learned
+
+- **Vocabulary mismatch is the main failure.** BM25 missed 13 of 25 questions
+  completely. Stemming helped a little; embeddings helped much more.
+- **The reranker only helps if the right article is a candidate.** The hybrid's
+  recall@20 is 0.88, exactly what the reranker reached at 5. Everything inside the top
+  20 moved up; nothing outside it was recovered.
+- **Latency trade-off.** The reranker costs about 2.8 s per query versus about 10 ms
+  for the hybrid. I set the acceptance rule (at least +0.08 recall@5) before running
+  it; the gain was +0.26.
+- **What did not work.** Step 4d (splitting long articles) lowered recall because it
+  broke art. 39, a long article the hybrid was already retrieving.
+- **A measurement bug.** My first token count said no article exceeded the 512-token
+  limit of e5, because the count was made with truncation on. Recounted without it,
+  five articles exceed the limit: 51 (727 tokens), 104-A (586), 18 (549), 6 (533)
+  and 39 (524).
+- **Remaining failures** on the held-out set (arts. 23, 28, 54-F and 10/64) are
+  questions where the law is abstract and the question is concrete.
+
+## Method
+
+- **Ingestion:** the compiled text from Planalto is parsed into 130 articles with
+  title, chapter, section, amendment notes and a `vetoed` flag. Quoted articles of
+  other laws inside arts. 110-117 are not treated as new articles.
+- **Evaluation:** each question has expected articles. Some have none and are
+  reserved for a future refusal test. recall@5 is the fraction of expected articles in
+  the top 5, and MRR@5 uses the first hit.
+- **Index:** article text only, vetoed articles excluded.
+- **Per-question results** are saved in `results/`.
+
+## Run it
+
+```bash
+uv sync
+uv run pytest
+uv run python scripts/recall_table.py
+```
+
+The evaluation scripts are in `scripts/` (`evaluate_*.py`, one per step).
+The first embedding run downloads the models (the reranker is about 2 GB).
+
+## Roadmap
+
+Answer generation grounded in the retrieved articles, with citations, and a refusal
+test on questions the CDC does not cover.
